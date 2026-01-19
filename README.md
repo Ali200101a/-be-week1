@@ -1,56 +1,42 @@
-# Fake REST API (week1)
+# BE Week1
 
-Run the server:
+A simple REST API built with Express.js for managing items.
 
-```bash
-npm install
+## Installation
+
+1. Clone the repository.
+2. Install dependencies:
+   ```
+   npm install
+   ```
+
+## Usage
+
+Start the server:
+```
 npm start
 ```
 
-Development (auto-reload):
-
-```bash
+For development with auto-restart:
+```
 npm run dev
 ```
 
-Examples:
+The server will run on port 3000 by default, or use the PORT environment variable.
 
-- Read all items:
-```bash
-curl -i http://localhost:3000/items
-```
+## API Endpoints
 
-- Read single item:
-```bash
-curl -i http://localhost:3000/items/1
-```
+- `GET /items` - Get all items
+- `GET /items/:id` - Get a single item by ID
+- `POST /items` - Create a new item (requires `name` in body)
+- `PUT /items/:id` - Update an item by ID (requires `name` in body)
+- `DELETE /items/:id` - Delete an item by ID
 
-- Create item:
-```bash
-curl -i -X POST -H "Content-Type: application/json" -d '{"name":"Gamma"}' http://localhost:3000/items
-```
+## Simulated Errors
 
-- Delete item (success):
-```bash
-curl -i -X DELETE http://localhost:3000/items/1
-```
+- Deleting item with ID 999 will return a 500 error
+- Updating item with ID 888 will return a 500 error
 
-- Delete item (simulated server error):
-```bash
-curl -i -X DELETE http://localhost:3000/items/999
-```
+## License
 
-- Modify item (success):
-```bash
-curl -i -X PUT -H "Content-Type: application/json" -d '{"name":"Delta"}' http://localhost:3000/items/2
-```
-
-- Modify item (simulated server error):
-```bash
-curl -i -X PUT -H "Content-Type: application/json" -d '{"name":"X"}' http://localhost:3000/items/888
-```
-
-- Unknown route (404):
-```bash
-curl -i http://localhost:3000/unknown
-```
+ISC
